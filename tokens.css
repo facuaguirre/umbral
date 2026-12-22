@@ -1,0 +1,34 @@
+:root {
+  /* Paleta editorial cálida (base marfil + tinta carbón + acento bordó) */
+  --bg: #f7f5f0;
+  --bg-subtle: #efece4;
+  --ink: #121212;
+  --ink-secondary: #4a4843;
+  --ink-muted: #5c5953;
+  --ink-meta: #6b6860;
+  --rule: #d8d4ca;
+  --rule-strong: #c6c1b6;
+  --field-border: #858178;
+  --accent: #8b1e1e;
+  --accent-hover: #6b1515;
+
+  /* Tipografía editorial */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+
+  /* Escala fluida */
+  --text-display: clamp(2.4rem, 5.1vw, 4.35rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-h2: clamp(1.65rem, 2.5vw, 2.25rem);
+  --text-practice: clamp(1.3rem, 1.9vw, 1.6rem);
+  --text-body: 1.03125rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+
+  /* Geometría editorial estricta */
+  --container-max: 1140px;
+  --gutter: clamp(1.25rem, 3.2vw, 2rem);
+  --radius: 0px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 180ms;
+}

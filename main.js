@@ -1,100 +1,210 @@
 (function () {
+  "use strict";
+
+  // 1. Mount the untouched Scroll Craft engine
+  if (window.ScrollCraft && typeof window.ScrollCraft.mount === "function") {
+    window.ScrollCraft.mount(document.body);
+  }
+
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var progressBar = document.getElementById("progressBar");
-  var siteHeader = document.getElementById("siteHeader");
-  var heroCopy = document.querySelector("[data-hero-copy]");
-  var plateFrame = document.querySelector("[data-plate-frame]");
-  var plateImg = document.querySelector("[data-plate-img]");
-  var thresholdFrame = document.querySelector("[data-threshold-frame]");
-  var thresholdImg = document.querySelector("[data-threshold-img]");
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
+  // 2. Act 1: Bespoke 3-Plane Dimensional Architectural Portal ("El Umbral")
+  var portalHero = document.querySelector("[data-portal-hero]");
+  var farPlane = document.querySelector("[data-portal-far]");
+  var midCopy = document.querySelector("[data-portal-mid]");
+  var nearPortal = document.querySelector("[data-portal-near]");
+  var floorFade = document.querySelector("[data-portal-floor]");
+  var siteBar = document.getElementById("siteBar");
+  var darkBand = document.querySelector("[data-dark-band]");
+
+  var pointerX = 0;
+  var pointerY = 0;
+  var targetPX = 0;
+  var targetPY = 0;
+  var portalActive = true;
+
+  function clamp(v, min, max) {
+    return v < min ? min : v > max ? max : v;
   }
 
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
+  if (!reduced && finePointer && portalHero) {
+    window.addEventListener(
+      "pointermove",
+      function (e) {
+        if (!portalActive) return;
+        targetPX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        targetPY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      },
+      { passive: true }
+    );
   }
 
-  var ticking = false;
+  function renderPortalFrame() {
+    var vh = Math.max(1, window.innerHeight);
 
-  function updateScroll() {
-    var scrollY = window.scrollY || window.pageYOffset || 0;
-    var vh = window.innerHeight || 1;
-    var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    var isDesktop = window.innerWidth >= 900;
-
-    if (siteHeader) {
-      siteHeader.classList.toggle("is-scrolled", scrollY > 24);
-    }
-
-    if (progressBar && !reduced) {
-      var progress = clamp(scrollY / maxScroll, 0, 1);
-      progressBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
-    }
-
-    if (!reduced && isDesktop) {
-      // Act 1: subtle optical drift on hero copy as visitor leaves the fold
-      if (heroCopy && scrollY < vh * 1.1) {
-        var heroT = clamp(scrollY / (vh * 0.72), 0, 1);
-        heroCopy.style.transform = "translate3d(0, " + (heroT * 28).toFixed(2) + "px, 0)";
-        heroCopy.style.opacity = (1 - heroT * 0.28).toFixed(3);
-      }
-
-      // Act 2: quiet pull-focus parallax on the editorial table plate
-      if (plateFrame && plateImg) {
-        var pRect = plateFrame.getBoundingClientRect();
-        if (pRect.bottom > -80 && pRect.top < vh + 80) {
-          var pProgress = clamp((vh - pRect.top) / (vh + pRect.height), 0, 1);
-          var pOffset = (pProgress - 0.5) * -28;
-          var pScale = 1.07 - easeOutCubic(clamp(pProgress * 1.15, 0, 1)) * 0.04;
-          plateImg.style.transform =
-            "translate3d(0, " + pOffset.toFixed(2) + "px, 0) scale(" + pScale.toFixed(4) + ")";
+    // Sync adaptive top bar contrast over dark portal & dark war-room act
+    if (siteBar) {
+      var overDark = false;
+      if (portalHero) {
+        var hRect = portalHero.getBoundingClientRect();
+        if (hRect.bottom > 74 && hRect.top <= 74) {
+          var hp = clamp(-hRect.top / Math.max(1, hRect.height - vh), 0, 1);
+          if (hp < 0.86) overDark = true;
         }
       }
-
-      // Act 5 (Peak — "Umbral"): architectural threshold aperture opens cleanly on scroll
-      if (thresholdFrame && thresholdImg) {
-        var tRect = thresholdFrame.getBoundingClientRect();
-        if (tRect.bottom > -80 && tRect.top < vh + 80) {
-          var tProgress = clamp((vh * 0.92 - tRect.top) / (vh * 0.68), 0, 1);
-          var eased = easeOutCubic(tProgress);
-          var insetSide = (1 - eased) * 7.5;
-          var tOffset = (1 - eased) * 18;
-          var tScale = 1.06 - eased * 0.06;
-          thresholdFrame.style.clipPath =
-            "inset(0 " + insetSide.toFixed(2) + "% 0 " + insetSide.toFixed(2) + "%)";
-          thresholdImg.style.transform =
-            "translate3d(0, " + tOffset.toFixed(2) + "px, 0) scale(" + tScale.toFixed(4) + ")";
+      if (!overDark && darkBand) {
+        var dRect = darkBand.getBoundingClientRect();
+        if (dRect.top <= 68 && dRect.bottom >= 68) {
+          overDark = true;
         }
       }
-    } else if (thresholdFrame && thresholdImg) {
-      thresholdFrame.style.clipPath = "inset(0 0% 0 0%)";
-      thresholdImg.style.transform = "none";
-      if (heroCopy) {
-        heroCopy.style.transform = "none";
-        heroCopy.style.opacity = "1";
-      }
-      if (plateImg) {
-        plateImg.style.transform = "none";
+      siteBar.classList.toggle("is-dark", overDark);
+    }
+
+    if (!reduced && portalHero && farPlane && midCopy && nearPortal) {
+      var rect = portalHero.getBoundingClientRect();
+      var travel = Math.max(1, rect.height - vh);
+      var p = clamp(-rect.top / travel, 0, 1);
+      portalActive = rect.bottom > 0 && rect.top < vh;
+
+      if (portalActive) {
+        pointerX += (targetPX - pointerX) * 0.08;
+        pointerY += (targetPY - pointerY) * 0.08;
+
+        var isPhone = window.innerWidth <= 720;
+
+        // Far sunlit hall approaches steadily
+        var farScale = 1.01 + p * 0.14;
+        var farX = pointerX * -7;
+        var farY = pointerY * -4 - p * 18;
+        farPlane.style.transform =
+          "translate3d(" + farX.toFixed(2) + "px, " + farY.toFixed(2) + "px, 0) scale(" + farScale.toFixed(4) + ")";
+
+        // Mid typography holds readable, then recedes gently as viewer steps inside
+        var copyFadeStart = 0.34;
+        var copyT = clamp((p - copyFadeStart) / (0.86 - copyFadeStart), 0, 1);
+        var copyY = p * -34;
+        var copyScale = 1 - copyT * 0.045;
+        midCopy.style.transform =
+          "translate3d(" + (pointerX * -2.5).toFixed(2) + "px, " + copyY.toFixed(2) + "px, 0) scale(" + copyScale.toFixed(4) + ")";
+        midCopy.style.opacity = (1 - copyT * 0.96).toFixed(3);
+
+        // Near concrete & travertine threshold pillars part past the viewer's shoulders
+        var baseNearScale = isPhone ? 1.16 : 1.0;
+        var nearGrowth = isPhone ? 0.52 : 0.68;
+        var nearScale = baseNearScale + Math.pow(p, 1.18) * nearGrowth;
+        var nearX = pointerX * 11;
+        var nearY = pointerY * 6;
+        var nearOpacity = p > 0.72 ? clamp(1 - (p - 0.72) / 0.26, 0, 1) : 1;
+        nearPortal.style.transform =
+          "translate3d(" + nearX.toFixed(2) + "px, " + nearY.toFixed(2) + "px, 0) scale(" + nearScale.toFixed(4) + ")";
+        nearPortal.style.opacity = (isPhone ? nearOpacity * 0.88 : nearOpacity).toFixed(3);
+
+        if (floorFade) {
+          var floorAlpha = p > 0.58 ? clamp((p - 0.58) / 0.38, 0, 1) : 0;
+          floorFade.style.opacity = floorAlpha.toFixed(3);
+        }
       }
     }
 
-    ticking = false;
-  }
-
-  function requestUpdate() {
-    if (!ticking) {
-      window.requestAnimationFrame(updateScroll);
-      ticking = true;
+    if (!reduced) {
+      window.requestAnimationFrame(renderPortalFrame);
     }
   }
 
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate, { passive: true });
-  updateScroll();
+  renderPortalFrame();
+  if (reduced) {
+    window.addEventListener("scroll", renderPortalFrame, { passive: true });
+  }
 
-  // Confidential AJAX contact form (FormSubmit)
+  // 3. Bespoke Signature Move: Synchronized Mandate Dossier across Pan Gallery & Desk
+  var mandateMeta = {
+    "Gestión del conflicto": {
+      code: "Protocolo I · Crisis",
+      scope:
+        "Evaluación rápida de exposición pública, actores involucrados y margen de contención en las primeras horas.",
+      placeholder:
+        "Jurisdicción, naturaleza del conflicto y ventana temporal crítica.",
+    },
+    "Campañas electorales": {
+      code: "Protocolo II · Electoral",
+      scope:
+        "Diagnóstico de distrito, opinión pública, diseño sobre boleta única y conducción política de campaña.",
+      placeholder:
+        "Distrito, categoría electoral y calendario de la contienda.",
+    },
+    "Estrategia empresarial": {
+      code: "Protocolo III · Directorio",
+      scope:
+        "Lectura regulatoria, vínculo con actores institucionales y resguardo reputacional ante decisiones de negocio.",
+      placeholder:
+        "Sector de actividad, jurisdicción y decisión u operación en análisis.",
+    },
+    "Consulta institucional": {
+      code: "Protocolo IV · Institucional",
+      scope:
+        "Primer intercambio reservado con integrantes senior para evaluar alcance y ausencia de conflictos de interés.",
+      placeholder:
+        "Jurisdicción, escenario actual y horizonte temporal de decisión.",
+    },
+  };
+
+  var areaSelect = document.getElementById("area");
+  var consultaInput = document.getElementById("consulta");
+  var dossierCode = document.getElementById("dossierCode");
+  var dossierTitle = document.getElementById("dossierTitle");
+  var dossierScope = document.getElementById("dossierScope");
+  var cards = document.querySelectorAll("[data-mandate-card]");
+  var tabs = document.querySelectorAll("[data-tab-mandate]");
+
+  function setMandate(name, shouldScroll) {
+    var info = mandateMeta[name] || mandateMeta["Gestión del conflicto"];
+    if (areaSelect && areaSelect.value !== name) {
+      areaSelect.value = name;
+    }
+    if (dossierCode) dossierCode.textContent = info.code;
+    if (dossierTitle) dossierTitle.textContent = name;
+    if (dossierScope) dossierScope.textContent = info.scope;
+    if (consultaInput) consultaInput.setAttribute("placeholder", info.placeholder);
+
+    for (var i = 0; i < cards.length; i++) {
+      var active = cards[i].getAttribute("data-mandate-card") === name;
+      cards[i].classList.toggle("is-selected", active);
+    }
+    for (var j = 0; j < tabs.length; j++) {
+      var pressed = tabs[j].getAttribute("data-tab-mandate") === name;
+      tabs[j].setAttribute("aria-pressed", pressed ? "true" : "false");
+    }
+
+    if (shouldScroll) {
+      var contactSection = document.getElementById("contacto");
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  var pickButtons = document.querySelectorAll("[data-select-mandate]");
+  for (var k = 0; k < pickButtons.length; k++) {
+    pickButtons[k].addEventListener("click", function () {
+      setMandate(this.getAttribute("data-select-mandate"), true);
+    });
+  }
+
+  for (var m = 0; m < tabs.length; m++) {
+    tabs[m].addEventListener("click", function () {
+      setMandate(this.getAttribute("data-tab-mandate"), false);
+    });
+  }
+
+  if (areaSelect) {
+    areaSelect.addEventListener("change", function () {
+      setMandate(areaSelect.value, false);
+    });
+  }
+
+  // 4. Confidential AJAX FormSubmit delivery (umbralconsultorasf@gmail.com)
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
   if (!form || !status) return;
@@ -157,7 +267,7 @@
         );
         if (button) {
           button.disabled = false;
-          button.textContent = "Solicitar contacto";
+          button.textContent = "Solicitar contacto reservado";
         }
       });
   });

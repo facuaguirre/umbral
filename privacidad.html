@@ -2,36 +2,37 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Política de Privacidad y Confidencialidad | Umbral</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Política de Privacidad y Confidencialidad · Umbral</title>
   <meta name="description" content="Tratamiento de datos personales y confidencialidad de consultas conforme a la Ley N° 25.326 en Argentina." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23121212'/><path d='M9 8h3v16H9zm11 0h3v16h-3zM9 8h14v3H9z' fill='%23f7f5f0'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="scrollcraft.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="sc-grain" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="site-bar">
+    <div class="site-bar__inner">
       <a class="wordmark" href="index.html">Umbral</a>
       <nav aria-label="Navegación principal">
         <ul class="site-nav">
-          <li><a href="index.html#enfoque">Enfoque</a></li>
+          <li class="hide-mobile"><a href="index.html#criterio">Criterio</a></li>
           <li><a href="index.html#practicas">Prácticas</a></li>
-          <li><a href="index.html#metodo">Método</a></li>
-          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a class="nav-cta" href="index.html#contacto">Solicitar contacto reservado</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="contenido" class="legal-page">
-    <div class="container grid-12">
-      <article class="legal-content">
-        <p class="eyebrow">Marco legal / Ley 25.326</p>
+  <main id="contenido" class="legal-main">
+    <div class="sc-wrap">
+      <article class="legal-article">
+        <span class="sc-label">Marco legal · Ley 25.326</span>
         <h1>Política de Privacidad y Confidencialidad</h1>
 
         <p>En cumplimiento del artículo 6° de la Ley N° 25.326 de Protección de los Datos Personales de la República Argentina, se informa el tratamiento que recibe la información remitida mediante el formulario de contacto de este sitio.</p>
@@ -51,28 +52,17 @@
         <h2>Envío seguro de consultas</h2>
         <p>Las consultas enviadas a través del sitio se transmiten bajo conexión cifrada HTTPS. Se recomienda no adjuntar ni transcribir documentación confidencial hasta acordar un canal específico de trabajo.</p>
 
-        <p class="legal-notice">LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+        <p class="legal-box">LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+        <footer class="site-footer" style="margin-top: 3.5rem;">
+          <span>© 2026 Umbral. Todos los derechos reservados.</span>
+          <ul class="footer-links">
+            <li><a href="index.html">Volver al inicio</a></li>
+            <li><a href="index.html#contacto">Solicitar contacto reservado</a></li>
+          </ul>
+        </footer>
       </article>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <span class="wordmark">Umbral</span>
-          <p>Gestión del conflicto, campañas electorales y estrategia empresarial.</p>
-        </div>
-        <ul class="footer-links">
-          <li><a href="index.html">Volver al inicio</a></li>
-          <li><a href="index.html#contacto">Contacto</a></li>
-        </ul>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Umbral. Todos los derechos reservados.</span>
-        <span>Santa Fe · Argentina · Latinoamérica</span>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>

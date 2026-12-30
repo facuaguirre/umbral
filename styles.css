@@ -886,15 +886,319 @@
   font-size: 0.9rem;
 }
 
+/* ------------------------------------------- ACT 2B: SVG CONFLICT DIAGRAM -- */
+.criterio-diagram {
+  grid-column: 7 / span 6;
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-hairline-strong);
+  padding: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+
+.cd-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--sc-hairline);
+  margin-bottom: 1rem;
+}
+
+.cd-kicker {
+  font-family: var(--sc-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-ink-soft);
+}
+
+.cd-toggle {
+  display: inline-flex;
+  border: 1px solid var(--sc-hairline-strong);
+  background: var(--sc-canvas);
+}
+
+.cd-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--sc-ink-soft);
+  font-family: var(--sc-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.42rem 0.72rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.cd-btn + .cd-btn {
+  border-left: 1px solid var(--sc-hairline);
+}
+
+.cd-btn.is-active {
+  background: var(--sc-ink);
+  color: var(--sc-canvas);
+}
+
+.cd-btn[data-cd-mode="chaos"].is-active {
+  background: var(--sc-accent);
+  color: var(--sc-accent-ink);
+}
+
+.cd-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cd-grid {
+  stroke: rgba(18, 18, 18, 0.12);
+  stroke-width: 1;
+}
+
+.cd-axis {
+  stroke: rgba(18, 18, 18, 0.45);
+  stroke-width: 1.2;
+}
+
+.cd-cut {
+  stroke: rgba(18, 18, 18, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.cd-tick {
+  font-family: var(--sc-font-mono);
+  font-size: 11px;
+  fill: #4e4b45;
+}
+
+.cd-zone-lbl {
+  font-family: var(--sc-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: #4e4b45;
+}
+
+.cd-lbl {
+  font-family: var(--sc-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cd-sub-lbl {
+  font-family: var(--sc-font-text);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.cd-lbl--chaos { fill: #8b1e1e; }
+.cd-lbl--umbral { fill: #121212; }
+
+.cd-badge-txt {
+  font-family: var(--sc-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: #f7f5f0;
+}
+
+.cd-series {
+  transition: opacity 280ms ease;
+}
+
+.criterio-diagram[data-mode="chaos"] .cd-series--umbral { opacity: 0.14; }
+.criterio-diagram[data-mode="umbral"] .cd-series--chaos { opacity: 0.14; }
+
+.cd-caption {
+  margin: 0.9rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--sc-hairline);
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--sc-ink);
+}
+
+.cd-disclaimer {
+  margin: 0.55rem 0 0;
+  font-family: var(--sc-font-mono);
+  font-size: 0.68rem;
+  color: var(--sc-ink-soft);
+}
+
+/* ------------------------------------------- ACT 4B: BLIND DOSSIERS -------- */
+.dossiers-section {
+  background: var(--sc-canvas);
+  color: var(--sc-ink);
+  border-top: 1px solid var(--sc-hairline);
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
+}
+
+.dossiers-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.dossiers-head > div {
+  grid-column: 1 / span 6;
+}
+
+.dossiers-kicker {
+  display: block;
+  font-family: var(--sc-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sc-accent);
+  margin-bottom: 0.85rem;
+}
+
+.dossiers-head h2 {
+  font-family: var(--sc-font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: var(--sc-t-2xl);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.dossiers-note {
+  grid-column: 7 / span 6;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--sc-ink-soft);
+  max-width: 52ch;
+}
+
+.dossiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.dossier-item {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-hairline);
+  border-top: 3px solid var(--sc-ink);
+  padding: 1.65rem 1.55rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.di-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--sc-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-ink-soft);
+}
+
+.di-tag {
+  background: var(--sc-ink);
+  color: var(--sc-canvas);
+  padding: 0.22rem 0.55rem;
+  font-weight: 600;
+}
+
+.dossier-item h3 {
+  font-family: var(--sc-font-display);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.16;
+  margin: 0;
+  color: var(--sc-ink);
+}
+
+.di-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.di-step {
+  border-left: 2px solid var(--sc-hairline-strong);
+  padding-left: 0.9rem;
+}
+
+.di-step--tension {
+  border-left-color: var(--sc-accent);
+}
+
+.di-step--result {
+  border-left-color: var(--sc-ink);
+}
+
+.di-step-lbl {
+  display: block;
+  font-family: var(--sc-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-ink-soft);
+  margin-bottom: 0.25rem;
+}
+
+.di-step--tension .di-step-lbl { color: var(--sc-accent); }
+.di-step--result .di-step-lbl { color: var(--sc-ink); }
+
+.di-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--sc-ink);
+}
+
+.di-cta {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--sc-hairline-strong);
+  padding: 0.95rem 0 0;
+  text-align: left;
+  font-family: var(--sc-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--sc-ink);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.di-cta:hover { color: var(--sc-accent); }
+
 /* ------------------------------------------- MOBILE ART DIRECTION -------- */
 @media (max-width: 900px) {
   .criterio-grid,
-  .desk-grid {
+  .desk-grid,
+  .dossiers-head,
+  .dossiers-grid {
     grid-template-columns: 1fr;
   }
 
   .criterio-copy,
   .criterio-figure,
+  .criterio-diagram,
+  .dossiers-head > div,
+  .dossiers-note,
   .desk-dossier,
   .desk-form-col {
     grid-column: 1 / -1;

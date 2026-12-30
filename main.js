@@ -204,6 +204,35 @@
     });
   }
 
+  // 3b. Conflict vs. Containment Interactive SVG Toggle
+  var cdRoot = document.getElementById("conflictDiagram");
+  var cdCaption = document.getElementById("cdCaption");
+  var cdMessages = {
+    chaos:
+      "Sin conducción temprana, cada vocero improvisa y el conflicto salta a agenda pública en menos de 72 horas, multiplicando el costo político y reputacional.",
+    umbral:
+      "Con intervención en las primeras 24 horas: lectura fría, un solo vocero y coordinación entre frente legal, mediático y territorial para contener el daño.",
+    compare:
+      "La diferencia entre una crisis controlable y un daño estructural suele definirse en las primeras 24 horas: lectura fría, un solo vocero y alineación entre escenario legal, mediático y territorial.",
+  };
+  if (cdRoot) {
+    var cdBtns = cdRoot.querySelectorAll("[data-cd-mode]");
+    for (var n = 0; n < cdBtns.length; n++) {
+      cdBtns[n].addEventListener("click", function () {
+        var mode = this.getAttribute("data-cd-mode");
+        cdRoot.setAttribute("data-mode", mode);
+        for (var q = 0; q < cdBtns.length; q++) {
+          var active = cdBtns[q] === this;
+          cdBtns[q].classList.toggle("is-active", active);
+          cdBtns[q].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        if (cdCaption && cdMessages[mode]) {
+          cdCaption.textContent = cdMessages[mode];
+        }
+      });
+    }
+  }
+
   // 4. Confidential AJAX Web3Forms delivery
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");

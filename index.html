@@ -11,7 +11,7 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="scrollcraft.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -99,15 +99,68 @@
           <p>Trabajamos con reserva estricta sobre variables verificables: opinión pública, marcos regulatorios, impacto mediático y peso territorial.</p>
         </div>
 
-        <figure class="criterio-figure" data-sc-reveal="left" data-sc-reveal-at="0.12 0.56">
-          <img
-            src="assets/umbral-mesa.jpg"
-            alt="Mesa de trabajo de nogal oscuro con cuaderno cerrado frente a muro de piedra"
-            width="1248"
-            height="832"
-            loading="lazy"
-          />
-        </figure>
+        <div class="criterio-diagram" id="conflictDiagram" data-mode="compare">
+          <div class="cd-head">
+            <span class="cd-kicker">Modelo visual · Escalada vs. Contención</span>
+            <div class="cd-toggle" role="group" aria-label="Cambiar escenario visual">
+              <button type="button" class="cd-btn" data-cd-mode="chaos" aria-pressed="false">Sin conducción</button>
+              <button type="button" class="cd-btn" data-cd-mode="umbral" aria-pressed="false">Con Umbral</button>
+              <button type="button" class="cd-btn is-active" data-cd-mode="compare" aria-pressed="true">Comparar</button>
+            </div>
+          </div>
+
+          <svg class="cd-svg" viewBox="0 0 600 320" role="img" aria-label="Comparativa de evolución de exposición en una crisis: escalada improvisada frente a contención temprana con Umbral">
+            <!-- Critical 0-24h window band -->
+            <rect x="48" y="34" width="136" height="236" fill="#e2dcd1" opacity="0.62" />
+            <text x="58" y="54" class="cd-zone-lbl">VENTANA CRÍTICA (0–24 H)</text>
+
+            <!-- Horizontal hairlines -->
+            <line x1="48" y1="90" x2="572" y2="90" class="cd-grid" />
+            <line x1="48" y1="150" x2="572" y2="150" class="cd-grid" />
+            <line x1="48" y1="210" x2="572" y2="210" class="cd-grid" />
+            <line x1="48" y1="270" x2="572" y2="270" class="cd-axis" />
+            <line x1="48" y1="34" x2="48" y2="270" class="cd-axis" />
+
+            <!-- Y labels -->
+            <text x="40" y="94" text-anchor="end" class="cd-tick">ALTA</text>
+            <text x="40" y="154" text-anchor="end" class="cd-tick">MEDIA</text>
+            <text x="40" y="214" text-anchor="end" class="cd-tick">BAJA</text>
+
+            <!-- X labels -->
+            <text x="48" y="294" class="cd-tick">0 h</text>
+            <text x="184" y="294" text-anchor="middle" class="cd-tick">24 h</text>
+            <text x="330" y="294" text-anchor="middle" class="cd-tick">72 h</text>
+            <text x="572" y="294" text-anchor="end" class="cd-tick">30 días</text>
+
+            <!-- Vertical intervention marker -->
+            <line x1="126" y1="34" x2="126" y2="270" class="cd-cut" />
+
+            <!-- Chaos / Unmanaged Escalation Curve (Bordó) -->
+            <g class="cd-series cd-series--chaos">
+              <path d="M 48 242 C 92 224, 128 158, 184 114 C 242 68, 306 54, 378 68 C 446 82, 508 98, 572 90" fill="none" stroke="#8b1e1e" stroke-width="3" />
+              <circle cx="184" cy="114" r="4.5" fill="#8b1e1e" />
+              <circle cx="378" cy="68" r="4.5" fill="#8b1e1e" />
+              <text x="378" y="54" text-anchor="middle" class="cd-lbl cd-lbl--chaos">ESCALADA SOSTENIDA</text>
+              <text x="568" y="114" text-anchor="end" class="cd-sub-lbl cd-lbl--chaos">Desgaste acumulado</text>
+            </g>
+
+            <!-- Governed / Umbral Intervention Curve (Carbón) -->
+            <g class="cd-series cd-series--umbral">
+              <path d="M 48 242 C 88 228, 108 196, 126 176 C 156 144, 212 162, 272 192 C 348 228, 456 232, 572 228" fill="none" stroke="#121212" stroke-width="3" />
+              <circle cx="126" cy="176" r="5" fill="#121212" />
+              <circle cx="272" cy="192" r="4.5" fill="#121212" />
+              <rect x="64" y="156" width="54" height="20" fill="#121212" />
+              <text x="91" y="170" text-anchor="middle" class="cd-badge-txt">CORTE</text>
+              <text x="272" y="166" text-anchor="middle" class="cd-lbl cd-lbl--umbral">Contención</text>
+              <text x="568" y="216" text-anchor="end" class="cd-sub-lbl cd-lbl--umbral">Escenario estabilizado</text>
+            </g>
+          </svg>
+
+          <p class="cd-caption" id="cdCaption">
+            La diferencia entre una crisis controlable y un daño estructural suele definirse en las primeras 24 horas: lectura fría, un solo vocero y alineación entre escenario legal, mediático y territorial.
+          </p>
+          <p class="cd-disclaimer">Esquema ilustrativo del modelo de intervención de Umbral (no representa una serie estadística de clientes).</p>
+        </div>
       </div>
     </section>
 
@@ -222,6 +275,90 @@
               Respuesta inicial dentro de las 24 horas hábiles por integrantes senior de la firma.
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO 4B: EXPEDIENTES ANONIMIZADOS (Situación -> Intervención -> Resultado) -->
+    <section id="escenarios" class="dossiers-section">
+      <div class="sc-wrap">
+        <div class="dossiers-head">
+          <div>
+            <span class="dossiers-kicker">Aplicación concreta · Bajo reserva</span>
+            <h2>Del conflicto a la conducción</h2>
+          </div>
+          <p class="dossiers-note">Escenarios arquetípicos que ilustran cómo opera el método de Umbral. Por política de confidencialidad no publicamos nombres de clientes ni mandatos activos.</p>
+        </div>
+
+        <div class="dossiers-grid">
+          <article class="dossier-item">
+            <div class="di-meta">
+              <span>Expediente tipo I</span>
+              <span class="di-tag">Conflicto</span>
+            </div>
+            <h3>Disputa sectorial con exposición pública</h3>
+            <div class="di-flow">
+              <div class="di-step di-step--tension">
+                <span class="di-step-lbl">01 · Tensión</span>
+                <p>Reclamo escalado en medios locales y redes que amenazaba con trabar la agenda institucional en menos de 72 horas.</p>
+              </div>
+              <div class="di-step">
+                <span class="di-step-lbl">02 · Intervención</span>
+                <p>Mapeo de actores, unificación de vocería, ordenamiento de hechos verificables y canal reservado con interlocutores clave.</p>
+              </div>
+              <div class="di-step di-step--result">
+                <span class="di-step-lbl">03 · Resultado</span>
+                <p>Descompresión de la cobertura reactiva y reapertura de una mesa de negociación bajo tiempos previsibles.</p>
+              </div>
+            </div>
+            <button type="button" class="di-cta" data-select-mandate="Gestión del conflicto">Consultar un escenario similar →</button>
+          </article>
+
+          <article class="dossier-item">
+            <div class="di-meta">
+              <span>Expediente tipo II</span>
+              <span class="di-tag">Electoral</span>
+            </div>
+            <h3>Campaña distrital bajo Boleta Única</h3>
+            <div class="di-flow">
+              <div class="di-step di-step--tension">
+                <span class="di-step-lbl">01 · Tensión</span>
+                <p>Alta fragmentación de oferta y mensaje disperso frente a un electorado que decide corte por categoría.</p>
+              </div>
+              <div class="di-step">
+                <span class="di-step-lbl">02 · Intervención</span>
+                <p>Lectura fría de escenarios por departamento, priorización territorial y guión único sostenido durante toda la campaña.</p>
+              </div>
+              <div class="di-step di-step--result">
+                <span class="di-step-lbl">03 · Resultado</span>
+                <p>Concentración de recursos en circuitos decisivos y diferenciación clara frente a competidores con mayor aparato.</p>
+              </div>
+            </div>
+            <button type="button" class="di-cta" data-select-mandate="Campañas electorales">Consultar un escenario similar →</button>
+          </article>
+
+          <article class="dossier-item">
+            <div class="di-meta">
+              <span>Expediente tipo III</span>
+              <span class="di-tag">Empresarial</span>
+            </div>
+            <h3>Directorio ante cambio regulatorio provincial</h3>
+            <div class="di-flow">
+              <div class="di-step di-step--tension">
+                <span class="di-step-lbl">01 · Tensión</span>
+                <p>Incertidumbre normativa con riesgo directo sobre operación regional, proveedores y reputación frente a decisores públicos.</p>
+              </div>
+              <div class="di-step">
+                <span class="di-step-lbl">02 · Intervención</span>
+                <p>Diagnóstico de impacto, agenda técnica con cámaras y actores provinciales y matriz de vocería preventiva.</p>
+              </div>
+              <div class="di-step di-step--result">
+                <span class="di-step-lbl">03 · Resultado</span>
+                <p>Previsibilidad para la toma de decisiones del directorio y resguardo del vínculo institucional en la provincia.</p>
+              </div>
+            </div>
+            <button type="button" class="di-cta" data-select-mandate="Estrategia empresarial">Consultar un escenario similar →</button>
+          </article>
         </div>
       </div>
     </section>

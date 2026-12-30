@@ -204,7 +204,7 @@
     });
   }
 
-  // 4. Confidential AJAX FormSubmit delivery (umbralconsultorasf@gmail.com)
+  // 4. Confidential AJAX Web3Forms delivery
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
   if (!form || !status) return;
@@ -220,6 +220,10 @@
 
     var honeypot = form.querySelector('input[name="_gotcha"]');
     if (honeypot && honeypot.value.trim() !== "") {
+      return;
+    }
+    var botcheck = form.querySelector('input[name="botcheck"]');
+    if (botcheck && botcheck.checked) {
       return;
     }
 

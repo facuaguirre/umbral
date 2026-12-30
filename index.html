@@ -197,6 +197,107 @@
       </div>
     </section>
 
+    <!-- ACTO 3B: MAPA DE ACTORES INTERACTIVO (Caos -> Hub-and-Spoke) -->
+    <section id="red-actores" class="actormap-section" data-dark-band>
+      <div class="sc-wrap">
+        <div class="am-head">
+          <div class="am-head-left">
+            <span class="am-kicker">Arquitectura de coordinación</span>
+            <h2>De siete frentes cruzados a <em>un solo mando</em>.</h2>
+            <p class="am-lead">Cambiá el estado para ver cómo ordenamos un conflicto multi-actor. Tocá cualquier nodo para comparar su dinámica antes y después.</p>
+          </div>
+          <div class="am-head-right">
+            <div class="am-toggle" role="group" aria-label="Estado de coordinación">
+              <button type="button" class="am-tgl is-active" data-am-mode="chaos" aria-pressed="true">Sin conducción</button>
+              <button type="button" class="am-tgl" data-am-mode="hub" aria-pressed="false">Con Umbral</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="am-grid" id="actorMapRoot" data-mode="chaos">
+          <div class="am-map-card">
+            <svg class="am-svg" viewBox="0 0 720 460" role="img" aria-label="Mapa interactivo de 7 actores en conflicto">
+              <circle cx="360" cy="230" r="148" fill="none" stroke="rgba(194,168,139,0.12)" stroke-dasharray="3 6" />
+              <circle cx="360" cy="230" r="90" fill="none" stroke="rgba(194,168,139,0.08)" />
+
+              <g class="am-edges-chaos am-edge" stroke="#b43232" stroke-width="1.35" stroke-dasharray="5 5">
+                <line x1="125" y1="88" x2="540" y2="108" />
+                <line x1="125" y1="88" x2="495" y2="355" />
+                <line x1="125" y1="88" x2="180" y2="335" />
+                <line x1="540" y1="108" x2="180" y2="335" />
+                <line x1="540" y1="108" x2="495" y2="355" />
+                <line x1="290" y1="138" x2="600" y2="275" />
+                <line x1="290" y1="138" x2="495" y2="355" />
+                <line x1="600" y1="275" x2="125" y2="215" />
+                <line x1="125" y1="215" x2="495" y2="355" />
+                <line x1="180" y1="335" x2="495" y2="355" />
+                <line x1="290" y1="138" x2="125" y2="215" />
+              </g>
+
+              <g class="am-edges-hub am-edge" stroke="#c2a88b" stroke-width="1.45">
+                <line x1="360" y1="230" x2="360" y2="74" />
+                <line x1="360" y1="230" x2="514" y2="146" />
+                <line x1="360" y1="230" x2="528" y2="294" />
+                <line x1="360" y1="230" x2="452" y2="386" />
+                <line x1="360" y1="230" x2="246" y2="386" />
+                <line x1="360" y1="230" x2="182" y2="282" />
+                <line x1="360" y1="230" x2="206" y2="132" />
+              </g>
+
+              <g class="am-hub-core">
+                <rect x="292" y="198" width="136" height="64" fill="#121212" stroke="#c2a88b" stroke-width="2" />
+                <text x="360" y="226" text-anchor="middle" fill="#f7f5f0" font-family="Newsreader, serif" font-size="18" letter-spacing="0.14em">UMBRAL</text>
+                <text x="360" y="246" text-anchor="middle" fill="#c2a88b" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.1em">NÚCLEO DECISOR</text>
+              </g>
+
+              <g class="am-node is-selected" data-am-actor="prensa" style="transform: translate(125px, 88px)">
+                <rect x="-66" y="-20" width="132" height="40" />
+                <text x="0" y="4" text-anchor="middle">PRENSA / MEDIOS</text>
+              </g>
+              <g class="am-node" data-am-actor="regulador" style="transform: translate(540px, 108px)">
+                <rect x="-62" y="-20" width="124" height="40" />
+                <text x="0" y="4" text-anchor="middle">REGULADOR</text>
+              </g>
+              <g class="am-node" data-am-actor="directorio" style="transform: translate(290px, 138px)">
+                <rect x="-60" y="-20" width="120" height="40" />
+                <text x="0" y="4" text-anchor="middle">DIRECTORIO</text>
+              </g>
+              <g class="am-node" data-am-actor="gremios" style="transform: translate(600px, 275px)">
+                <rect x="-70" y="-20" width="140" height="40" />
+                <text x="0" y="4" text-anchor="middle">GREMIO / SECTOR</text>
+              </g>
+              <g class="am-node" data-am-actor="contraparte" style="transform: translate(495px, 355px)">
+                <rect x="-66" y="-20" width="132" height="40" />
+                <text x="0" y="4" text-anchor="middle">CONTRAPARTE</text>
+              </g>
+              <g class="am-node" data-am-actor="opinion" style="transform: translate(180px, 335px)">
+                <rect x="-74" y="-20" width="148" height="40" />
+                <text x="0" y="4" text-anchor="middle">OPINIÓN PÚBLICA</text>
+              </g>
+              <g class="am-node" data-am-actor="territorio" style="transform: translate(125px, 215px)">
+                <rect x="-60" y="-20" width="120" height="40" />
+                <text x="0" y="4" text-anchor="middle">TERRITORIO</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="am-info">
+            <div>
+              <div class="am-ip-kicker" id="amStateKicker">Sin conducción · 11 cruces activos</div>
+              <h3 class="am-ip-title" id="amStateTitle">Mensajes cruzados y pérdida de control</h3>
+              <p class="am-ip-body" id="amStateBody">Cada área responde por su cuenta. La prensa recoge contradicciones internas, la contraparte capitaliza las fisuras y el conflicto escala más rápido que la capacidad de decisión.</p>
+            </div>
+            <div class="am-actor-box">
+              <div class="am-actor-tag">Actor seleccionado</div>
+              <div class="am-actor-name" id="amActorName">Prensa / Medios</div>
+              <p class="am-actor-desc" id="amActorDesc">Filtraciones paralelas y voceros improvisados generan titulares contradictorios que sostienen el tema en agenda durante días.</p>
+            </div>
+            <p class="am-hint">Hacé clic en cada actor para comparar su rol antes y después de ordenar el mando.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- ACTO 4: GALERÍA LATERAL DE PRÁCTICAS (pan + tilt + selección sincronizada) -->
     <section id="practicas" class="mandates-act" data-sc-act="pan" data-sc-span="3.1">
       <div data-sc-stage class="mandates-stage">
@@ -294,44 +395,21 @@
           <article class="dossier-item">
             <div class="di-meta">
               <span>Expediente tipo I</span>
-              <span class="di-tag">Conflicto</span>
+              <span class="di-tag">Comuna · Electoral</span>
             </div>
-            <h3>Disputa sectorial con exposición pública</h3>
+            <h3>Candidato a presidente comunal en el interior</h3>
             <div class="di-flow">
               <div class="di-step di-step--tension">
                 <span class="di-step-lbl">01 · Tensión</span>
-                <p>Reclamo escalado en medios locales y redes que amenazaba con trabar la agenda institucional en menos de 72 horas.</p>
+                <p>Audio anónimo y capturas editadas circularon por grupos de WhatsApp 10 días antes de votar, sin aparato ni abogado electoral propio.</p>
               </div>
               <div class="di-step">
                 <span class="di-step-lbl">02 · Intervención</span>
-                <p>Mapeo de actores, unificación de vocería, ordenamiento de hechos verificables y canal reservado con interlocutores clave.</p>
+                <p>Se frenó la respuesta en caliente, se ordenó una desmentida breve con pruebas verificables y se encuadró la intimación legal (art. 140 Código Electoral).</p>
               </div>
               <div class="di-step di-step--result">
                 <span class="di-step-lbl">03 · Resultado</span>
-                <p>Descompresión de la cobertura reactiva y reapertura de una mesa de negociación bajo tiempos previsibles.</p>
-              </div>
-            </div>
-            <button type="button" class="di-cta" data-select-mandate="Gestión del conflicto">Consultar un escenario similar →</button>
-          </article>
-
-          <article class="dossier-item">
-            <div class="di-meta">
-              <span>Expediente tipo II</span>
-              <span class="di-tag">Electoral</span>
-            </div>
-            <h3>Campaña distrital bajo Boleta Única</h3>
-            <div class="di-flow">
-              <div class="di-step di-step--tension">
-                <span class="di-step-lbl">01 · Tensión</span>
-                <p>Alta fragmentación de oferta y mensaje disperso frente a un electorado que decide corte por categoría.</p>
-              </div>
-              <div class="di-step">
-                <span class="di-step-lbl">02 · Intervención</span>
-                <p>Lectura fría de escenarios por departamento, priorización territorial y guión único sostenido durante toda la campaña.</p>
-              </div>
-              <div class="di-step di-step--result">
-                <span class="di-step-lbl">03 · Resultado</span>
-                <p>Concentración de recursos en circuitos decisivos y diferenciación clara frente a competidores con mayor aparato.</p>
+                <p>Se cortó el rebote del rumor en la última semana y el candidato sostuvo agenda propia de cercanía bajo Boleta Única.</p>
               </div>
             </div>
             <button type="button" class="di-cta" data-select-mandate="Campañas electorales">Consultar un escenario similar →</button>
@@ -339,25 +417,48 @@
 
           <article class="dossier-item">
             <div class="di-meta">
-              <span>Expediente tipo III</span>
-              <span class="di-tag">Empresarial</span>
+              <span>Expediente tipo II</span>
+              <span class="di-tag">PyME · Conflicto</span>
             </div>
-            <h3>Directorio ante cambio regulatorio provincial</h3>
+            <h3>Dueño de PyME ante escrache y caída de reseñas</h3>
             <div class="di-flow">
               <div class="di-step di-step--tension">
                 <span class="di-step-lbl">01 · Tensión</span>
-                <p>Incertidumbre normativa con riesgo directo sobre operación regional, proveedores y reputación frente a decisores públicos.</p>
+                <p>Reclamo laboral viral en Instagram y avalancha de reseñas de 1 estrella en Google Reviews tras un desacuerdo interno; borrar comentarios empeoró la reacción.</p>
               </div>
               <div class="di-step">
                 <span class="di-step-lbl">02 · Intervención</span>
-                <p>Diagnóstico de impacto, agenda técnica con cámaras y actores provinciales y matriz de vocería preventiva.</p>
+                <p>Un solo vocero, respuesta neutra derivando a canal privado, denuncia formal de reseñas falsas y ordenamiento del frente laboral con respaldo legal.</p>
               </div>
               <div class="di-step di-step--result">
                 <span class="di-step-lbl">03 · Resultado</span>
-                <p>Previsibilidad para la toma de decisiones del directorio y resguardo del vínculo institucional en la provincia.</p>
+                <p>Frenó el salto a portales locales, recuperó el tono con clientes habituales y llevó el conflicto al carril formal.</p>
               </div>
             </div>
-            <button type="button" class="di-cta" data-select-mandate="Estrategia empresarial">Consultar un escenario similar →</button>
+            <button type="button" class="di-cta" data-select-mandate="Gestión del conflicto">Consultar un escenario similar →</button>
+          </article>
+
+          <article class="dossier-item">
+            <div class="di-meta">
+              <span>Expediente tipo III</span>
+              <span class="di-tag">Creador · Reputación</span>
+            </div>
+            <h3>Influencer local en riesgo de perder sponsors</h3>
+            <div class="di-flow">
+              <div class="di-step di-step--tension">
+                <span class="di-step-lbl">01 · Tensión</span>
+                <p>Un recorte viral fuera de contexto generó escrache en comentarios y dos marcas locales amenazaron con pausar la pauta en menos de 24 horas.</p>
+              </div>
+              <div class="di-step">
+                <span class="di-step-lbl">02 · Intervención</span>
+                <p>Se evitó el descargo defensivo en historias improvisadas; se preparó un comunicado breve con contexto real y un contacto directo con los sponsors.</p>
+              </div>
+              <div class="di-step di-step--result">
+                <span class="di-step-lbl">03 · Resultado</span>
+                <p>Descompresión del ataque en 48 horas, conservación de los acuerdos comerciales y retorno gradual a la agenda habitual.</p>
+              </div>
+            </div>
+            <button type="button" class="di-cta" data-select-mandate="Gestión del conflicto">Consultar un escenario similar →</button>
           </article>
         </div>
       </div>

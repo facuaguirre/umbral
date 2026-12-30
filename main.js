@@ -16,7 +16,7 @@
   var nearPortal = document.querySelector("[data-portal-near]");
   var floorFade = document.querySelector("[data-portal-floor]");
   var siteBar = document.getElementById("siteBar");
-  var darkBand = document.querySelector("[data-dark-band]");
+  var darkBands = document.querySelectorAll("[data-dark-band]");
 
   var pointerX = 0;
   var pointerY = 0;
@@ -53,10 +53,13 @@
           if (hp < 0.86) overDark = true;
         }
       }
-      if (!overDark && darkBand) {
-        var dRect = darkBand.getBoundingClientRect();
-        if (dRect.top <= 68 && dRect.bottom >= 68) {
-          overDark = true;
+      if (!overDark && darkBands.length) {
+        for (var db = 0; db < darkBands.length; db++) {
+          var dRect = darkBands[db].getBoundingClientRect();
+          if (dRect.top <= 68 && dRect.bottom >= 68) {
+            overDark = true;
+            break;
+          }
         }
       }
       siteBar.classList.toggle("is-dark", overDark);
@@ -231,6 +234,76 @@
         }
       });
     }
+  }
+
+  // 3c. Interactive Actor Map (Chaos -> Hub-and-Spoke)
+  var amRoot = document.getElementById("actorMapRoot");
+  if (amRoot) {
+    var amStateKicker = document.getElementById("amStateKicker");
+    var amStateTitle = document.getElementById("amStateTitle");
+    var amStateBody = document.getElementById("amStateBody");
+    var amActorName = document.getElementById("amActorName");
+    var amActorDesc = document.getElementById("amActorDesc");
+    var amPos = {
+      chaos: {
+        prensa: [125, 88], regulador: [540, 108], directorio: [290, 138],
+        gremios: [600, 275], contraparte: [495, 355], opinion: [180, 335], territorio: [125, 215],
+      },
+      hub: {
+        prensa: [360, 74], regulador: [514, 146], gremios: [528, 294],
+        contraparte: [452, 386], opinion: [246, 386], territorio: [182, 282], directorio: [206, 132],
+      },
+    };
+    var amActors = {
+      prensa: { name: "Prensa / Medios", chaos: "Filtraciones paralelas y voceros improvisados generan titulares contradictorios que sostienen el tema en agenda durante días.", hub: "Un solo vocero autorizado y hechos verificables reducen la especulación y permiten cerrar el ciclo de noticias." },
+      regulador: { name: "Regulador", chaos: "Exposiciones públicas reactivas endurecen la postura oficial antes de presentar argumentos técnicos.", hub: "Canal técnico reservado y documentación consistente alinean la defensa institucional con el resto de la estrategia." },
+      directorio: { name: "Directorio / Conducción", chaos: "Presión interna por responder rápido sin diagnóstico completo ni evaluación de impacto secundario.", hub: "Mesa única de decisión con escenarios comparados, tiempos claros y protocolo de reserva." },
+      gremios: { name: "Gremio / Sector", chaos: "Escalada de comunicados públicos cuando no existe un interlocutor reconocido con mandato real.", hub: "Interlocución directa y ordenada que separa el conflicto real del ruido mediático." },
+      contraparte: { name: "Contraparte", chaos: "Capitaliza cada desmentida tardía o contradicción interna para imponer el marco de la disputa.", hub: "Encuentra una posición firme, coherente y sin fisuras que encarece seguir escalando." },
+      opinion: { name: "Opinión Pública", chaos: "Percibe desorden, improvisación o encubrimiento, ampliando el desgaste reputacional en redes.", hub: "Recibe mensajes breves, consistentes y verificables que descomprimen la conversación." },
+      territorio: { name: "Territorio / Localidades", chaos: "Referentes locales reciben información tarde por terceros y se desalinean del mensaje central.", hub: "Bajada coordinada y simultánea en los departamentos y corredores clave de Santa Fe." },
+    };
+    var amMode = "chaos";
+    var amActor = "prensa";
+    function syncActorMap() {
+      amRoot.setAttribute("data-mode", amMode);
+      Object.keys(amPos[amMode]).forEach(function (id) {
+        var n = amRoot.querySelector('.am-node[data-am-actor="' + id + '"]');
+        if (n) n.style.transform = "translate(" + amPos[amMode][id][0] + "px, " + amPos[amMode][id][1] + "px)";
+      });
+      if (amMode === "chaos") {
+        amStateKicker.textContent = "Sin conducción · 11 cruces activos";
+        amStateTitle.textContent = "Mensajes cruzados y pérdida de control";
+        amStateBody.textContent = "Cada área responde por su cuenta. La prensa recoge contradicciones internas, la contraparte capitaliza las fisuras y el conflicto escala más rápido que la capacidad de decisión.";
+      } else {
+        amStateKicker.textContent = "Con Umbral · Arquitectura Hub-and-Spoke";
+        amStateTitle.textContent = "Un núcleo decisor y canales ordenados";
+        amStateBody.textContent = "La conducción se centraliza en una mesa única con mensajes adaptados a cada actor, tiempos controlados y cero contradicciones entre frente legal, mediático y territorial.";
+      }
+      amActorName.textContent = amActors[amActor].name;
+      amActorDesc.textContent = amActors[amActor][amMode];
+    }
+    var amBtns = document.querySelectorAll("[data-am-mode]");
+    for (var ab = 0; ab < amBtns.length; ab++) {
+      amBtns[ab].addEventListener("click", function () {
+        amMode = this.getAttribute("data-am-mode");
+        for (var j = 0; j < amBtns.length; j++) {
+          var act = amBtns[j] === this;
+          amBtns[j].classList.toggle("is-active", act);
+          amBtns[j].setAttribute("aria-pressed", act ? "true" : "false");
+        }
+        syncActorMap();
+      });
+    }
+    var amNodes = amRoot.querySelectorAll(".am-node");
+    for (var an = 0; an < amNodes.length; an++) {
+      amNodes[an].addEventListener("click", function () {
+        amActor = this.getAttribute("data-am-actor");
+        for (var x = 0; x < amNodes.length; x++) amNodes[x].classList.toggle("is-selected", amNodes[x] === this);
+        syncActorMap();
+      });
+    }
+    syncActorMap();
   }
 
   // 4. Confidential AJAX Web3Forms delivery
